@@ -2,23 +2,27 @@
   "identity": {
     "name": "Aleksandar",
     "lastname": "Kirilov",
-    "role": "Architecte Logiciel",
-    "experience": "15 ans d'expérience",
+    "role": "Architecte Logiciel - CTO",
+    "experience": "16 ans d'expérience",
     "contacts": {
       "email": "aleksandar@kirilov.dev",
       "phone": "+33695023765"
     },
     "about": [
-      "Passionné de l'informatique et les technologies numériques avec 15 ans d'expérience en équipe au sein de grandes entreprises telles que Transdev, Terega, Boursorama, AG2R La Mondiale, GMF, AXA, Priceminister, BforBank, et d'autres.",
-      "Je suis capable de piloter un projet de sa conception à la production en mettant en œuvre une solution technique adaptée à la situation et aux contraintes du client.",
-      "Expert en terme de bonnes pratiques, de la méthodologie Agile, ainsi que du BDD, DDD et TDD.",
-      "Positif, patient et pédagogue, j'appréciant de partager et expliquer mais également d'apprendre au contact des autres."
+      "CTO et co-fondateur d'une petite filiale, faisant partie d'un groupe plus large.",
+      "Passionné d'informatique et de technologies numériques avec 16 ans d'expérience en équipe au sein de grandes entreprises telles que Transdev, Terega, Boursorama, AG2R La Mondiale, GMF, AXA, Priceminister, BforBank, et d'autres.",
+      "Doté d'un esprit orienté business, je participe à l'avant-vente, aux réponses aux appels d'offres, aux soutenances et à la stratégie marketing de l'entreprise.",
+      "Je suis capable de mener un projet de sa conception à la production en mettant en œuvre une solution technique adaptée à la situation et aux contraintes du client.",
+      "Passionné des bonnes pratiques, la méthodologie Agile, ainsi que le BDD, DDD et TDD.",
+      "Positif, patient et pédagogue, j'apprécie de partager et d'expliquer, mais également d'apprendre au contact des autres.",
+      "Ma devise : « Une seconde en temps de crise vaut une journée de préparation en temps calme. »"
     ],
     "education": [
       "2010 - Ingénieur d'études et besoin, Université du Luxembourg"
     ],
     "trainings": [
-      "2018 : Linux Foundation CKAD : Formation uniquement"
+      "2018 : Linux Foundation CKAD : Formation uniquement",
+      "2026 : Nvidia Building LLM Applications With Prompt Engineering"
     ],
     "personal_projects": [
       "Hébergement cloud personnel : k8s bare metal",
@@ -85,10 +89,10 @@
       "items": [
         "Java 21/JEE",
         "Javascript",
-        "Rust",
         "Typescript",
         "Python",
-        "Shell"
+        "Shell",
+        "Rust (novice)"
       ]
     },
     {
@@ -107,7 +111,9 @@
     {
       "category": "Frameworks",
       "items": [
-        "Python Flask",
+        "Flask",
+        "FastAPI",
+        "Langchain",
         "Java Spring",
         "Hibernate – JPA",
         "NodeJs",
@@ -118,13 +124,15 @@
       ]
     },
     {
-      "category": "Databases",
+      "category": "Bases de données",
       "items": [
         "PostgreSQL",
+        "PGVector",
         "MySQL / Mariadb",
         "Oracle",
         "DynamoDB",
-        "H2"
+        "H2",
+        "Neo4j"
       ]
     },
     {
@@ -142,7 +150,8 @@
         "Apache",
         "Jenkins",
         "Npm",
-        "Taskfile"
+        "Taskfile",
+        "Modélisation C4"
       ]
     },
     {
@@ -171,23 +180,15 @@
     },
     {
       "year": 2017,
-      "role": "Lead Back"
-    },
-    {
-      "year": 2018,
       "role": "Tech Lead"
     },
     {
-      "year": 2019,
-      "role": "Devops"
-    },
-    {
-      "year": 2019,
+      "year": 2018,
       "role": "Architecte"
     },
     {
-      "year": 2023,
-      "role": "Architecte Devops"
+      "year": 2019,
+      "role": "Architecte & Devops"
     },
     {
       "year": 2024,
@@ -195,15 +196,64 @@
     },
     {
       "year": 2025,
-      "role": "CTO / Responsable IT"
+      "role": "CTO"
     }
   ],
   "experiences": [
     {
+      "start_date": "10-2026",
+      "end_date": "01-2027",
+      "client_name": "Gouvernement des EAU - Cour Présidentielle d'Abou Dhabi",
+      "role": "Architecte & LLMOps",
+      "employer": "Proxym France",
+      "mission_name": "Déploiement de LLM en environnement Air-Gapped",
+      "mission_description": [
+        "La Cour Présidentielle d'Abou Dhabi a besoin d'une intégration de LLM pour diverses tâches opérationnelles",
+        "La sécurité, la gouvernance et le contrôle de l'IA sont primordiaux",
+        "Environnement entièrement Air-Gapped (isolé de tout réseau)"
+      ],
+      "roles_and_responsibilities": [
+        "Préparation de scripts auto-installables embarquant toutes les dépendances nécessaires au déploiement",
+        "Installation et configuration de divers outils de gestion de l'IA - vLLM, LiteLLM, OpenWebUI",
+        "Configuration et préparation des GPU pour accueillir les modèles et leur cache KV - Nvidia MIG Slicing"
+      ],
+      "ecosystem": [
+        "vLLM, LiteLLM, OpenWebUI",
+        "Kubernetes, Rancher, Helm",
+        "SLES Suse Linux"
+      ],
+      "team_size": "3p"
+    },
+    {
       "start_date": "05-2026",
       "end_date": "06-2026",
       "client_name": "EGIS Group",
-      "role": "Ingénieur Data",
+      "role": "Analyste Base de Données",
+      "employer": "Proxym France",
+      "mission_name": "Amélioration des performances DB",
+      "mission_description": [
+        "La solution de stationnement digital d'EGIS propose un Dashboard BI pour ses clients",
+        "Les Dashboards s'appuient sur un Data Warehouse, basé sur une base de données relationnelle Postgres",
+        "Le DW souffre de problèmes de performance dus au volume important de données ingérées et à la complexité de certaines projections"
+      ],
+      "roles_and_responsibilities": [
+        "Analyser le schéma de la base de données, les requêtes et les procédures stockées afin d'identifier d'éventuels problèmes de conception et de performance",
+        "Proposer un plan d'amélioration, basé sur l'architecture existante et les contraintes techniques",
+        "Écrire et exécuter des tests de charge pour chaque cas d'usage"
+      ],
+      "ecosystem": [
+        "SQL Server 2019",
+        "MSSQL Extended Events (auparavant) Profiler",
+        ".NET"
+      ],
+      "team_size": "2p"
+    },
+    {
+      "start_date": "05-2026",
+      "end_date": "06-2026",
+      "client_name": "EGIS Group",
+      "role": "Analyste Base de Données",
+      "employer": "Proxym France",
       "mission_name": "Amélioration des performances DB",
       "mission_description": [
         "La solution de stationnement digital d'EGIS propose un Dashboard BI pour ses clients",
@@ -227,12 +277,12 @@
       "end_date": "05-2026",
       "client_name": "Phoenix Fleet Management",
       "role": "Analyste Base de Données",
+      "employer": "Proxym France",
       "mission_name": "Amélioration des performances DB",
       "mission_description": [
-        "Analyser et déterminer l'origine des problèmes de performance d'une base MSSQL 2019 on-prem",
-        "Préparer et présenter des rapports de performance, basés sur des tests de charge",
-        "Étudier la possibilité d'utiliser l'IA pour améliorer davantage la performance de la DB et accélérer le déploiement.",
-        "Résultats : amélioration de performance de 3 à 4 fois sur plus de 10 fonctionnalités majeures"
+        "Application .NET de gestion de flottes automobiles, basée sur une base de données SQL Server 2019",
+        "Problèmes de performance critiques, difficiles à reproduire et à localiser",
+        "Retours clients négatifs, risque de perte de chiffre d'affaires"
       ],
       "roles_and_responsibilities": [
         "Analyser le schéma de la base de données, les requêtes et les procédures stockées afin d'identifier d'éventuels problèmes de conception et de performance",
@@ -251,6 +301,7 @@
       "end_date": "10-2025",
       "client_name": "Egis Group",
       "role": "Devops Senior",
+      "employer": "Proxym France",
       "mission_name": "Déploiement v2 / Base de données Cloud Native",
       "mission_description": [
         "Modernisation et migration de l'infrastructure on-prem et VM vers le cloud native. Préparation des exigences ISO 27001.",
@@ -280,6 +331,7 @@
       "end_date": "05-2025",
       "client_name": "Proxym",
       "role": "Architecte & Auteur",
+      "employer": "Proxym France",
       "mission_name": "Agent IA Assistant Produit",
       "mission_description": [
         "Auteur, créateur et architecte d'une application générant la page de détails d'un produit pour un système PIM, à partir d'entrées non structurées et multi-modales (texte, PDF, Excel, Word, images).",
@@ -296,6 +348,7 @@
       "ecosystem": [
         "N8N",
         "LangChain",
+        "React",
         "Pydantic AI",
         "LLM",
         "RAG",
@@ -310,8 +363,9 @@
     {
       "start_date": "02-2023",
       "end_date": "05-2024",
-      "client_name": "Qatar Government (Ministry of Health)",
+      "client_name": "Gouvernement du Qatar (Ministère de la Santé)",
       "role": "Architecte & Devops",
+      "employer": "Proxym France",
       "mission_name": "Symptoms Checker",
       "mission_description": [
         "Développement d'une application de santé hybride pour le Ministère de la Santé du Qatar en partenariat avec Infermedica.",
@@ -338,6 +392,7 @@
       "end_date": "01-2023",
       "client_name": "Proxym",
       "role": "Architecte & Devops",
+      "employer": "Proxym France",
       "mission_name": "Bankerise",
       "mission_description": [
         "Développement d'un logiciel de banque digitale en marque blanche s'intégrant avec des systèmes bancaires cœur tels que Sopra Banking et Temenos T24. Bankerise permet aux banques d'entrer rapidement dans l'ère de la néobanque avec des services entièrement digitalisés pour l'onboarding, la gestion des bénéficiaires, les virements instantanés.",
@@ -369,6 +424,7 @@
       "end_date": "10-2021",
       "client_name": "BforBank",
       "role": "Architecte & Devops",
+      "employer": "Proxym France",
       "mission_name": "Move to Cloud",
       "mission_description": [
         "Refonte complète de l'écosystème opérationnel et migration vers Google Cloud Platform",
@@ -401,6 +457,7 @@
       "end_date": "10-2021",
       "client_name": "BforBank",
       "role": "Tech Lead",
+      "employer": "Proxym France",
       "mission_name": "Workflow & Outils Qualité",
       "mission_description": [
         "Mise en œuvre de SonarQube en tant que produit Tech for Tech",
@@ -431,6 +488,7 @@
       "end_date": "03-2020",
       "client_name": "Transdev",
       "role": "Architecte & Devops",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "Project FDS Next",
       "mission_description": [
         "Refonte complète du logiciel de planification et de gestion des conducteurs. Gestion et planification des services des bus et des conducteurs",
@@ -465,6 +523,7 @@
       "end_date": "07-2019",
       "client_name": "Teréga",
       "role": "Architecte & Devops",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "STAR Portal",
       "mission_description": [
         "Portail des parties prenantes avec enchères pour le stockage/transport de gaz et des dashboards.",
@@ -495,6 +554,7 @@
       "end_date": "07-2018",
       "client_name": "Pointp (Saint-Gobain), Air Liquide (Aries), Pernod Ricard",
       "role": "Lead Technique & Devops",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "Petits Projets au Forfait",
       "mission_description": [
         "Réalisation de plusieurs projets courts au forfait : application mobile de scan de codes-barres, système de gestion de tâches sur AWS, et redirection d'URL avec Lambda@Edge.",
@@ -524,6 +584,7 @@
       "end_date": "04-2018",
       "client_name": "Priceminister (Rakuten)",
       "role": "Développeur & SCRUM",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "Rakuten Ads",
       "mission_description": [
         "Conception et développement d'un système de gestion de publicités payantes \"Rakuten Ads\" (facturation au clic/à l'impression, statistiques, mise à jour automatique des publicités)",
@@ -551,6 +612,7 @@
       "end_date": "04-2017",
       "client_name": "AXA Assurances",
       "role": "Tech Lead",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "FICOVIE Golden Record",
       "mission_description": [
         "Amélioration de la fiabilité par la consolidation de plusieurs sources de données",
@@ -577,6 +639,7 @@
       "end_date": "01-2017",
       "client_name": "BforBank",
       "role": "Développeur",
+      "employer": "Devoteam Digital Factory",
       "mission_name": "Réinitialisation du Code Secret",
       "mission_description": [
         "Mise en place de la réinitialisation du code PIN par SMS avec double vérification d'identité pour les clients de la banque",
@@ -603,6 +666,7 @@
       "end_date": "03-2016",
       "client_name": "GMF",
       "role": "Développeur",
+      "employer": "Groupe Alliance",
       "mission_name": "Maintenance Notes de Frais & Gestion de Stock",
       "mission_description": [
         "Gestion du workflow d'approbation et des notifications pour les notes de frais",
@@ -628,6 +692,7 @@
       "end_date": "03-2015",
       "client_name": "AG2R LA MONDIALE",
       "role": "Développeur",
+      "employer": "Proxiad Bulgaria",
       "mission_name": "Maintenance d'Applications Tierces",
       "mission_description": [
         "Coordination et synchronisation des mises en production",
@@ -658,6 +723,7 @@
       "end_date": "06-2013",
       "client_name": "Boursorama Bank",
       "role": "Développeur Junior",
+      "employer": "Proxiad Bulgaria",
       "mission_name": "Gestion de la Relation Client / Programme de Parrainage",
       "mission_description": [
         "Travail sur la plateforme CRM pour les opérations en ligne",
