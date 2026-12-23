@@ -2,12 +2,30 @@
     display: block;
 }
 
-ul {
+cv-section + cv-section {
+    margin-top: var(--cv-gap, 1rem);
+}
+
+/* ":host" prefix keeps these scoped (to .cv-sidebar) in the static "Download CV" export */
+:host .text {
     margin: 0;
-    padding-left: 1.1rem;
 }
 
-li {
-    margin: .25rem 0;
+:host .sep,
+:host .arrow {
+    margin: 0 .1rem;
+    color: #9ca3af;
 }
 
+:host .arrow {
+    color: #1e3a8a;
+}
+
+:host .step {
+    white-space: nowrap;
+}
+
+:host .year {
+    color: #6b7280;
+    font-variant-numeric: tabular-nums;
+}

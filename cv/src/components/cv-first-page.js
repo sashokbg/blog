@@ -3,7 +3,7 @@ import './cv-sidebar.js';
 import './cv-main.js';
 import {applyStyles} from "./tools.js";
 
-// First page: header + sidebar/main columns (everything before Experiences)
+// First page: header + single column (main content first, then sidebar sections)
 class CVFirstPage extends HTMLElement {
   set data(payload) {
     this._data = payload || {};
@@ -19,8 +19,8 @@ class CVFirstPage extends HTMLElement {
     this.shadowRoot.innerHTML += `
       <cv-header></cv-header>
       <div class="columns">
-        <cv-sidebar></cv-sidebar>
         <cv-main></cv-main>
+        <cv-sidebar></cv-sidebar>
       </div>
     `;
     applyStyles(this);

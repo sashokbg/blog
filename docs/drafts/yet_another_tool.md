@@ -8,7 +8,7 @@ mastodon companies.
 
 ## When All You Have is SCRUM - Everything is an Agile Board
 
-I am definetly not the first nor the last person that will judge SCRUM but I have to admin that there was a time when I was convinced that it was "the best methodoly" to push projects at a reasonable pace in production. But the more I worked in tech, the more it started to look like a fake "super tool" that people wanted to apply to any team and project and at any cost.
+I am definitely not the first nor the last person that will judge SCRUM but I have to admin that there was a time when I was convinced that it was "the best methodoly" to push projects at a reasonable pace in production. But the more I worked in tech, the more it started to look like a fake "super tool" that people wanted to apply to any team and project and at any cost.
 
 Your project is not advancing ? You are not applying scrum well ! You have extremely tight deadlines to respect ? More management is needed !
 You want to reduce the costs of your project ? KPIs !!!

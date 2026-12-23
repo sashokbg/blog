@@ -9,7 +9,7 @@
       "phone": "+33695023765"
     },
     "about": [
-      "CTO et co-fondateur d'une petite filiale, faisant partie d'un groupe plus large.",
+      "CTO et co-fondateur d'une filiale d'environ 30 personnes, faisant partie d'un groupe plus large.",
       "Passionné d'informatique et de technologies numériques avec 16 ans d'expérience en équipe au sein de grandes entreprises telles que Transdev, Terega, Boursorama, AG2R La Mondiale, GMF, AXA, Priceminister, BforBank, et d'autres.",
       "Doté d'un esprit orienté business, je participe à l'avant-vente, aux réponses aux appels d'offres, aux soutenances et à la stratégie marketing de l'entreprise.",
       "Je suis capable de mener un projet de sa conception à la production en mettant en œuvre une solution technique adaptée à la situation et aux contraintes du client.",
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "category": "Langages de programmation",
+      "category": "Programmation",
       "items": [
         "Java 21/JEE",
         "Javascript",
@@ -555,7 +555,7 @@
       "client_name": "Pointp (Saint-Gobain), Air Liquide (Aries), Pernod Ricard",
       "role": "Lead Technique & Devops",
       "employer": "Devoteam Digital Factory",
-      "mission_name": "Petits Projets au Forfait",
+      "mission_name": "Mini-projets au forfait",
       "mission_description": [
         "Réalisation de plusieurs projets courts au forfait : application mobile de scan de codes-barres, système de gestion de tâches sur AWS, et redirection d'URL avec Lambda@Edge.",
         "PointP : application hybride pour scanner des codes-barres, consulter les fiches produits, créer une liste de souhaits",

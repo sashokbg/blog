@@ -24,7 +24,7 @@ class CVMain extends HTMLElement {
     const d = this._data || {};
 
     this.shadowRoot.innerHTML = `
-      <cv-section title="About"><cv-about></cv-about></cv-section>
+      <cv-section title="About" level="1"><cv-about></cv-about></cv-section>
       <cv-section title="Skills"><cv-skills></cv-skills></cv-section>
     `;
     this.shadowRoot.querySelector('cv-about').data = d.identity?.about || [];

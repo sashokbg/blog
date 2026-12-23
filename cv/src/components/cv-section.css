@@ -2,18 +2,29 @@
     display: block;
 }
 
-h2 {
-    font-size: .92rem;
-    letter-spacing: .04em;
+/* Every section: a ruled heading, then the content, no card */
+h1, h2 {
     text-transform: uppercase;
     margin: 0 0 .4rem;
-    color: #333;
+    padding: 0 0 .2rem;
+    color: #1e3a8a;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Main chapters (About, Experiences) */
+h1 {
+    font-size: 1.15rem;
+    letter-spacing: .05em;
+    margin-bottom: .5rem;
+    border-bottom: 2px solid #1e3a8a;
+}
+
+/* Sub-sections (Skills, Career, Education, …) */
+h2 {
+    font-size: .85rem;
+    letter-spacing: .06em;
 }
 
 .card {
-    background: var(--cv-surface, #fff);
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: .6rem .75rem;
+    padding: 0;
 }
-

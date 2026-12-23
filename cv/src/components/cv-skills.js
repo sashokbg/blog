@@ -20,8 +20,8 @@ class CVSkills extends HTMLElement {
     if (!this.shadowRoot) return;
     const groups = (this._data || []).map(g => `
       <div class="group">
-        <div class="cat">${g.category}</div>
-        <div class="items">${(g.items || []).map(i => `<span class="chip">${i}</span>`).join('')}</div>
+        <span class="cat">${g.category}</span>
+        <span class="items">${(g.items || []).join(', ')}</span>
       </div>
     `).join('');
     this.shadowRoot.innerHTML = `<div class="grid">${groups}</div>`;

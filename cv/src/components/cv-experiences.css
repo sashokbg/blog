@@ -10,11 +10,6 @@
     page-break-inside: avoid; /* Chrome/print fallback for older engines */
 }
 
-.row {
-    display: flex;
-    gap: .75rem;
-}
-
 p {
     margin: 1px;
 }
@@ -34,73 +29,63 @@ p {
     border-top: 1px solid #e5e7eb;
 }
 
-.meta {
-    border-right: 1px dashed #e5e7eb;
-    padding-right: .6rem;
-    color: #374151;
-    flex: 1;
-}
-
-.meta .team {
-    color: #6b7280;
-    margin-top: .25rem;
-}
-
-.meta .image {
-    width: 100%;
+/* Mission header: title + period on one line, role / client / team below */
+.head {
     margin-bottom: .5rem;
 }
 
-.meta .client {
-    margin-bottom: .5rem;
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .75rem;
+    flex-wrap: wrap;
 }
 
-.meta .image img {
-    display: block;
-    max-width: 100%;
-    max-height: 120px;
-    object-fit: contain;
-}
-
-.meta .title {
+h3.mission {
+    margin: 0;
+    font-size: 1.05rem;
     font-weight: 700;
-    display: none;
+    color: #111827;
 }
 
 .period {
     color: #6b7280;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .duration {
     color: #9ca3af;
     font-size: .85em;
+    margin-left: .25rem;
 }
 
-.role {
+.subhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-top: .15rem;
+    color: #374151;
+}
+
+.subhead > span + span::before {
+    content: '·';
+    margin: 0 .45rem;
+    color: #9ca3af;
+}
+
+.subhead .role {
     font-weight: 700;
+    color: #1e3a8a;
 }
 
-.client {
+.subhead .client {
     color: #111827;
 }
 
-.mission {
-    font-weight: 700;
-    color: #111827;
-}
-
-.content {
-    flex: 3;
-
-    h3.mission {
-        margin: 0 0 .75rem 0;
-    }
-
-    .client {
-        color: #5e5e5e;
-        margin-bottom: .2rem;
-    }
+.subhead .team {
+    color: #6b7280;
 }
 
 ul {
@@ -122,4 +107,3 @@ ul {
     border-radius: 999px;
     font-size: .7rem;
 }
-

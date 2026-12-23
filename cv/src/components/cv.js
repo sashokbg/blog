@@ -51,7 +51,7 @@ class CV extends HTMLElement {
         </div>
         <div class="container">
           <cv-first-page class="first-page"></cv-first-page>
-          <cv-section title="Experiences"><cv-experiences></cv-experiences></cv-section>
+          <cv-section title="Experiences" level="1"><cv-experiences></cv-experiences></cv-section>
         </div>
       </div>
     `;
@@ -291,8 +291,7 @@ class CV extends HTMLElement {
       ['cv-section.css', 'cv-section'],
       ['cv-experiences.css', 'cv-experiences'],
       ['cv-about.css', 'cv-about'],
-      ['cv-skills.css', 'cv-skills'],
-      ['cv-timeline.css', 'cv-timeline']
+      ['cv-skills.css', 'cv-skills']
     ];
 
     const pending = files.map(async ([name, scope]) => {
@@ -363,8 +362,8 @@ class CV extends HTMLElement {
         <div class="cv-first-page">
           ${this._renderHeader(identity)}
           <div class="columns">
-            ${this._renderSidebar(identity, timeline)}
             ${this._renderMain(identity, skills)}
+            ${this._renderSidebar(identity, timeline)}
           </div>
         </div>
         ${this._renderExperiences(experiences)}
@@ -412,28 +411,24 @@ class CV extends HTMLElement {
   }
 
   _renderSidebar(identity, timeline) {
-    const renderList = (arr) => Array.isArray(arr) && arr.length
-      ? `<ul>${arr.map(item => `<li>${this._escapeHtml(item)}</li>`).join('')}</ul>`
-      : '<ul></ul>';
-    const renderLanguages = (arr) => Array.isArray(arr) && arr.length
-      ? `<ul>${arr.map(item => `<li>${this._escapeHtml(item.language)} — ${this._escapeHtml(item.level)}</li>`).join('')}</ul>`
-      : '<ul></ul>';
-
-    const timelineItems = (timeline || [])
+    const esc = (v) => this._escapeHtml(v);
+    const block = (title, body) => this._renderSection(title, body);
+    const lines = (arr) => (Array.isArray(arr) ? arr : []).map(i => `<p class="text">${esc(i)}</p>`).join('');
+    const inline = (arr) => `<p class="text">${(Array.isArray(arr) ? arr : []).map(esc).join(' <span class="sep">·</span> ')}</p>`;
+    const career = (timeline || [])
       .slice()
-      .sort((a, b) => (b.year || 0) - (a.year || 0))
-      .map(item => `<li class="item">
-        <span class="year">${this._escapeHtml(item.year)}</span>
-        <span class="role">${this._escapeHtml(item.role)}</span>
-      </li>`).join('');
+      .sort((a, b) => (a.year || 0) - (b.year || 0))
+      .map(i => `<span class="step">${esc(i.role)} <span class="year">(${esc(i.year)})</span></span>`)
+      .join(' <span class="arrow">→</span> ');
+    const languages = (identity?.languages || []).map(l => `${l.language} (${l.level})`);
 
     return `<cv-sidebar class="cv-sidebar">
-      ${this._renderSection('Education', renderList(identity?.education))}
-      ${this._renderSection('Trainings', renderList(identity?.trainings))}
-      ${this._renderSection('Career Timeline', `<div class="cv-timeline"><ul class="tl">${timelineItems}</ul></div>`)}
-      ${this._renderSection('Personal Projects', renderList(identity?.personal_projects))}
-      ${this._renderSection('Languages', renderLanguages(identity?.languages))}
-      ${this._renderSection('Hobbies', renderList(identity?.hobbies))}
+      ${block('Career', `<p class="text">${career}</p>`)}
+      ${block('Education', lines(identity?.education))}
+      ${block('Trainings', lines(identity?.trainings))}
+      ${block('Personal Projects', inline(identity?.personal_projects))}
+      ${block('Languages', inline(languages))}
+      ${block('Hobbies', inline(identity?.hobbies))}
     </cv-sidebar>`;
   }
 
@@ -445,13 +440,13 @@ class CV extends HTMLElement {
 
     const skillsHtml = skills.map(group => `
       <div class="group">
-        <div class="cat">${this._escapeHtml(group.category)}</div>
-        <div class="items">${(group.items || []).map(item => `<span class="chip">${this._escapeHtml(item)}</span>`).join('')}</div>
+        <span class="cat">${this._escapeHtml(group.category)}</span>
+        <span class="items">${(group.items || []).map(item => this._escapeHtml(item)).join(', ')}</span>
       </div>
     `).join('');
 
     return `<cv-main class="cv-main">
-      ${this._renderSection('About', `<div class="cv-about">${aboutHtml}</div>`)}
+      ${this._renderSection('About', `<div class="cv-about">${aboutHtml}</div>`, 1)}
       ${this._renderSection('Skills', `<div class="cv-skills"><div class="grid">${skillsHtml}</div></div>`)}
     </cv-main>`;
   }
@@ -472,15 +467,21 @@ class CV extends HTMLElement {
           ? `<div class="chips">${it.ecosystem.map(item => `<span class="chip">${this._escapeHtml(item)}</span>`).join('')}</div>`
           : '';
 
+        const duration = this._formatDuration(it.start_date, it.end_date);
         return `<div class="item">
-          <aside class="meta">
-            <div class="role">${this._escapeHtml(it.role)}</div>
-            <div class="period">${this._escapeHtml(this._formatPeriod(it.start_date, it.end_date))}</div>
-            ${it.team_size ? `<div class="team">Team: ${this._escapeHtml(it.team_size)}</div>` : ''}
-          </aside>
+          <div class="border"></div>
+          <header class="head">
+            <div class="title-row">
+              ${mission}
+              <span class="period">${this._escapeHtml(this._formatPeriod(it.start_date, it.end_date))}${duration ? `<span class="duration">(${this._escapeHtml(duration)})</span>` : ''}</span>
+            </div>
+            <div class="subhead">
+              <span class="role">${this._escapeHtml(it.role)}</span>
+              <span class="client">${this._escapeHtml(it.client_name)}</span>
+              ${it.team_size ? `<span class="team">Team: ${this._escapeHtml(it.team_size)}</span>` : ''}
+            </div>
+          </header>
           <div class="content">
-            ${mission}
-            <div class="client">${this._escapeHtml(it.client_name)}</div>
             ${description}
             <strong>Roles & responsibilities</strong>
             ${roles}
@@ -490,13 +491,13 @@ class CV extends HTMLElement {
         </div>`;
       }).join('');
 
-    return this._renderSection('Experiences', `<div class="cv-experiences">${items}</div>`);
+    return this._renderSection('Experiences 2', `<div class="cv-experiences">${items}</div>`, 1);
   }
 
-  _renderSection(title, body) {
-    console.log("Rendering section", title);
-    return `<cv-section class="cv-section">
-      <h2>${this._escapeHtml(title)}</h2>
+  _renderSection(title, body, level = 2) {
+    const tag = level === 1 ? 'h1' : 'h2';
+    return `<cv-section class="cv-section" title="${this._escapeAttr(title)}">
+      <${tag}>${this._escapeHtml(title)}</${tag}>
       <div class="card">${body}</div>
     </cv-section>`;
   }
@@ -506,6 +507,22 @@ class CV extends HTMLElement {
     const e = end || '';
     if (!s && !e) return '';
     return `${s} → ${e}`.trim();
+  }
+
+  _formatDuration(start, end) {
+    const s = this._rankDate(start);
+    const e = this._rankDate(end);
+    if (!s || !e) return '';
+    const sd = new Date(s);
+    const ed = new Date(e);
+    const months = (ed.getFullYear() - sd.getFullYear()) * 12 + (ed.getMonth() - sd.getMonth()) + 1;
+    if (months <= 0) return '';
+    const years = Math.floor(months / 12);
+    const rem = months % 12;
+    const parts = [];
+    if (years) parts.push(`${years} yr${years > 1 ? 's' : ''}`);
+    if (rem) parts.push(`${rem} mo${rem > 1 ? 's' : ''}`);
+    return parts.join(' ');
   }
 
   _rankDate(value) {

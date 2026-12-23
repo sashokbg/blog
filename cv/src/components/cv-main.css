@@ -1,5 +1,2 @@
-:host { display:block; }
-ul { margin: 0; padding-left: 1.1rem; }
-li { margin: .2rem 0; }
-cv-section + cv-section { margin-top: .75rem; }
-
+:host { display: block; }
+cv-section + cv-section { margin-top: var(--cv-gap, 1rem); }

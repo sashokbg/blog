@@ -74,23 +74,27 @@ class CVExperiences extends HTMLElement {
       ${items.map(it => `
         <div class="item">
           <div class="border"></div>
-          <div class="row">
-            <aside class="meta">
-              <div class="role">${it.role}</div>
-              <div class="client">${it.client_name}</div>
-              <div class="period">${this._fmtPeriod(it.start_date, it.end_date)}</div>
-              ${this._fmtDuration(it.start_date, it.end_date) ? `<div class="duration">${this._fmtDuration(it.start_date, it.end_date)}</div>` : ''}
-              ${it.team_size ? `<div class="team">Team: ${it.team_size}</div>` : ''}
-            </aside>
-            <div class="content">
+          <header class="head">
+            <div class="title-row">
               ${it.mission_name ? `<h3 class="mission">${it.mission_name}</h3>` : ''}
-              ${this._paragraphs(it.mission_description)}
-              <strong>Roles & responsibilities</strong>
-              ${this._list(it.roles_and_responsibilities)}
-              <strong>Ecosystem</strong>
-              ${this._chips(it.ecosystem)}
-              <div class="padding">${this._padding(it.padding)}</div>
+              <span class="period">
+                ${this._fmtPeriod(it.start_date, it.end_date)}
+                ${this._fmtDuration(it.start_date, it.end_date) ? `<span class="duration">(${this._fmtDuration(it.start_date, it.end_date)})</span>` : ''}
+              </span>
             </div>
+            <div class="subhead">
+              <span class="role">${it.role}</span>
+              <span class="client">${it.client_name}</span>
+              ${it.team_size ? `<span class="team">Team: ${it.team_size}</span>` : ''}
+            </div>
+          </header>
+          <div class="content">
+            ${this._paragraphs(it.mission_description)}
+            <strong>Roles & responsibilities</strong>
+            ${this._list(it.roles_and_responsibilities)}
+            <strong>Ecosystem</strong>
+            ${this._chips(it.ecosystem)}
+            <div class="padding">${this._padding(it.padding)}</div>
           </div>
         </div>
       `).join('')}

@@ -1,6 +1,7 @@
 :host {
     --cv-bg: #f7fafc;
     --cv-surface: #ffffff;
+    --cv-gap: 1rem;
     display: block;
     font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     color: #0f172a;
@@ -12,6 +13,8 @@ cv-first-page {
 
 cv-section[title="Experiences"] {
     break-before: page;
+    /* Breathing room below the page break (padding, unlike margin, is kept at the top of a page) */
+    padding-top: 1.25rem;
 }
 
 .page {
@@ -71,12 +74,35 @@ cv-section[title="Experiences"] {
     max-width: 980px;
     margin: 0 auto;
     display: grid;
-    gap: .75rem;
+    gap: var(--cv-gap);
+    /* On screen the CV is a single white sheet; no nested cards inside */
+    background: var(--cv-surface);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
 }
 
 @media print {
     .actions {
         display: none;
+    }
+
+    /* Slightly tighter rhythm on paper so the first page fits on one A4 sheet */
+    :host {
+        --cv-gap: .7rem;
+    }
+
+    /* The @page margin is the only page margin when printing */
+    .page {
+        padding: 0;
+        background: none;
+    }
+
+    .container {
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
     }
 }
 

@@ -1,5 +1,6 @@
 import {applyStyles} from "./tools.js";
 
+// Titled section. `level="1"` renders a main chapter title (h1); default is a sub-section (h2).
 class CVSection extends HTMLElement {
   constructor() {
     super();
@@ -17,11 +18,17 @@ class CVSection extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ['title'];
+    return ['title', 'level'];
   }
 
   attributeChangedCallback(name, _old, value) {
-    if (name === 'title') this.shadowRoot.querySelector('h2').textContent = value || '';
+    if (name === 'level') {
+      const current = this.shadowRoot.querySelector('h1, h2');
+      const heading = document.createElement(value === '1' ? 'h1' : 'h2');
+      heading.textContent = current.textContent;
+      current.replaceWith(heading);
+    }
+    if (name === 'title') this.shadowRoot.querySelector('h1, h2').textContent = value || '';
   }
 }
 
